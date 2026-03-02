@@ -37,16 +37,15 @@ export default function SessionBuilder() {
     const moveUp = (index: number) => {
         if (index > 0) reorderSession(index, index - 1);
     };
-
     const moveDown = (index: number) => {
         if (index < sessionStretches.length - 1) reorderSession(index, index + 1);
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-5">
             {/* Presets */}
             <div>
-                <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3 dark:text-gray-400">
+                <h2 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-muted)" }}>
                     Quick Start Presets
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -54,13 +53,13 @@ export default function SessionBuilder() {
                         <button
                             key={preset.label}
                             onClick={() => loadPreset(preset.ids)}
-                            className="rounded-xl border border-gray-200 p-4 text-left hover:border-emerald-400 hover:bg-emerald-50/50 transition-all cursor-pointer dark:border-gray-700 dark:hover:border-emerald-500 dark:hover:bg-emerald-900/10"
+                            className="glass rounded-xl p-4 text-left glass-hover cursor-pointer transition-all"
                         >
                             <span className="text-2xl">{preset.icon}</span>
-                            <div className="text-sm font-semibold text-gray-900 mt-2 dark:text-white">
+                            <div className="text-sm font-semibold mt-2" style={{ color: "var(--text-primary)" }}>
                                 {preset.label}
                             </div>
-                            <div className="text-xs text-gray-500 dark:text-gray-400">
+                            <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                                 {preset.ids.length} stretches
                             </div>
                         </button>
@@ -68,32 +67,26 @@ export default function SessionBuilder() {
                 </div>
             </div>
 
-            {/* Stretch List */}
+            {/* Session List */}
             <div>
                 <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider dark:text-gray-400">
+                    <h2 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
                         Your Session ({sessionStretches.length} stretches)
                     </h2>
                     {sessionStretches.length > 0 && (
-                        <button
-                            onClick={clearSession}
-                            className="text-xs text-red-500 hover:text-red-700 font-medium cursor-pointer"
-                        >
+                        <button onClick={clearSession} className="text-xs font-medium cursor-pointer" style={{ color: "var(--text-muted)" }}>
                             Clear All
                         </button>
                     )}
                 </div>
 
                 {sessionStretches.length === 0 ? (
-                    <div className="rounded-2xl border-2 border-dashed border-gray-200 py-12 text-center dark:border-gray-700">
+                    <div className="glass rounded-2xl py-10 text-center">
                         <span className="text-3xl block mb-3">🤸</span>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">
+                        <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>
                             No stretches yet. Browse stretches or pick a preset above!
                         </p>
-                        <Link
-                            href="/stretches"
-                            className="inline-block mt-4 rounded-full bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
-                        >
+                        <Link href="/stretches" className="btn-primary">
                             Browse Stretches
                         </Link>
                     </div>
@@ -102,51 +95,38 @@ export default function SessionBuilder() {
                         {sessionStretches.map((stretch, index) => (
                             <div
                                 key={stretch.id}
-                                className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-800"
+                                className="glass rounded-xl px-4 py-3 flex items-center gap-3 transition-all"
                             >
-                                {/* Reorder buttons */}
+                                {/* Reorder */}
                                 <div className="flex flex-col gap-0.5">
-                                    <button
-                                        onClick={() => moveUp(index)}
-                                        disabled={index === 0}
-                                        className="text-gray-400 hover:text-gray-600 disabled:opacity-30 text-xs cursor-pointer disabled:cursor-default"
-                                        aria-label="Move up"
-                                    >
-                                        ▲
-                                    </button>
-                                    <button
-                                        onClick={() => moveDown(index)}
-                                        disabled={index === sessionStretches.length - 1}
-                                        className="text-gray-400 hover:text-gray-600 disabled:opacity-30 text-xs cursor-pointer disabled:cursor-default"
-                                        aria-label="Move down"
-                                    >
-                                        ▼
-                                    </button>
+                                    <button onClick={() => moveUp(index)} disabled={index === 0}
+                                        className="text-xs cursor-pointer disabled:opacity-20 disabled:cursor-default" style={{ color: "var(--text-muted)" }} aria-label="Move up">▲</button>
+                                    <button onClick={() => moveDown(index)} disabled={index === sessionStretches.length - 1}
+                                        className="text-xs cursor-pointer disabled:opacity-20 disabled:cursor-default" style={{ color: "var(--text-muted)" }} aria-label="Move down">▼</button>
                                 </div>
 
                                 {/* Number */}
-                                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-semibold dark:bg-emerald-900/30 dark:text-emerald-400">
+                                <span
+                                    className="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-semibold"
+                                    style={{ background: "var(--glass-bg-active)", color: "var(--accent)", border: "1px solid var(--glass-border-accent)" }}
+                                >
                                     {index + 1}
                                 </span>
 
                                 {/* Info */}
                                 <div className="flex-1 min-w-0">
-                                    <div className="text-sm font-semibold text-gray-900 truncate dark:text-white">
+                                    <div className="text-sm font-semibold truncate" style={{ color: "var(--text-primary)" }}>
                                         {stretch.name}
                                     </div>
-                                    <div className="text-xs text-gray-400 dark:text-gray-500">
+                                    <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                                         {formatDuration(stretch.durationSeconds)} • {stretch.category}
                                     </div>
                                 </div>
 
                                 {/* Remove */}
-                                <button
-                                    onClick={() => removeStretchFromSession(stretch.id)}
-                                    className="text-gray-400 hover:text-red-500 transition-colors text-lg cursor-pointer"
-                                    aria-label={`Remove ${stretch.name}`}
-                                >
-                                    ✕
-                                </button>
+                                <button onClick={() => removeStretchFromSession(stretch.id)}
+                                    className="text-lg cursor-pointer transition-colors hover:text-red-400" style={{ color: "var(--text-muted)" }}
+                                    aria-label={`Remove ${stretch.name}`}>✕</button>
                             </div>
                         ))}
                     </div>
@@ -155,19 +135,16 @@ export default function SessionBuilder() {
 
             {/* Bottom Bar */}
             {sessionStretches.length > 0 && (
-                <div className="sticky bottom-16 md:bottom-0 rounded-2xl bg-white border border-gray-200 p-4 flex items-center justify-between shadow-lg dark:bg-gray-800 dark:border-gray-700">
+                <div className="sticky bottom-16 md:bottom-0 glass rounded-2xl p-4 flex items-center justify-between">
                     <div>
-                        <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                        <div className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
                             {sessionStretches.length} stretches
                         </div>
-                        <div className="text-xs text-gray-500 dark:text-gray-400">
+                        <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                             Total: {formatDuration(totalDuration)}
                         </div>
                     </div>
-                    <Link
-                        href="/session"
-                        className="rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
-                    >
+                    <Link href="/session" className="btn-primary">
                         Start Session →
                     </Link>
                 </div>

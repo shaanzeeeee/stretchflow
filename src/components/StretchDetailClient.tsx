@@ -3,12 +3,7 @@
 import Link from "next/link";
 import { useStretchStore } from "@/store/useStretchStore";
 import type { Stretch } from "@/lib/types";
-
-const difficultyColors: Record<string, string> = {
-    beginner: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
-    intermediate: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-    advanced: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
-};
+import { useScrollReveal } from "@/lib/useScrollReveal";
 
 function formatDuration(seconds: number): string {
     if (seconds < 60) return `${seconds} seconds`;
@@ -18,102 +13,122 @@ function formatDuration(seconds: number): string {
 }
 
 export default function StretchDetailClient({ stretch }: { stretch: Stretch }) {
+    const ref = useScrollReveal();
     const addStretchToSession = useStretchStore((s) => s.addStretchToSession);
     const sessionStretches = useStretchStore((s) => s.sessionStretches);
     const isInSession = sessionStretches.some((s) => s.id === stretch.id);
 
     return (
-        <div className="max-w-2xl">
+        <div ref={ref}>
+            {/* Background */}
+            <div className="bg-page bg-forest" />
+
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mb-6 dark:text-gray-400">
-                <Link
-                    href="/stretches"
-                    className="hover:text-emerald-600 transition-colors"
-                >
+            <nav className="fade-in flex items-center gap-2 text-sm mb-6" style={{ color: "var(--text-muted)" }}>
+                <Link href="/stretches" className="hover:text-white transition-colors">
                     Stretches
                 </Link>
                 <span>›</span>
-                <span className="text-gray-900 dark:text-white">{stretch.name}</span>
+                <span style={{ color: "var(--text-primary)" }}>{stretch.name}</span>
             </nav>
 
-            {/* Header */}
-            <div className="mb-6">
-                <div className="flex items-center gap-2 mb-3">
-                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold capitalize text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+            {/* Detail Card */}
+            <div className="fade-up glass-heavy rounded-3xl p-8 max-w-3xl mx-auto text-center">
+                {/* Title */}
+                <h1
+                    className="text-3xl md:text-4xl font-light mb-4"
+                    style={{ fontFamily: "var(--font-heading)", color: "var(--text-primary)" }}
+                >
+                    {stretch.name}
+                </h1>
+
+                {/* Badges */}
+                <div className="flex items-center justify-center gap-3 mb-4">
+                    <span className="glass rounded-full px-3 py-1 text-xs font-medium capitalize"
+                        style={{ color: "var(--accent)" }}>
                         {stretch.category}
                     </span>
-                    <span
-                        className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${difficultyColors[stretch.difficulty] || ""
-                            }`}
-                    >
+                    <span className="glass rounded-full px-3 py-1 text-xs font-medium capitalize"
+                        style={{ color: "var(--text-secondary)" }}>
                         {stretch.difficulty}
                     </span>
-                    <span className="text-sm text-gray-400 dark:text-gray-500">
+                    <span className="glass rounded-full px-3 py-1 text-xs font-medium"
+                        style={{ color: "var(--text-secondary)" }}>
                         ⏱ {formatDuration(stretch.durationSeconds)}
                     </span>
                 </div>
-                <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-                    {stretch.name}
-                </h1>
-                <p className="text-gray-600 mt-2 dark:text-gray-400">
+
+                {/* Description */}
+                <p className="text-sm mb-8 max-w-lg mx-auto" style={{ color: "var(--text-secondary)" }}>
                     {stretch.description}
                 </p>
-            </div>
 
-            {/* Instructions */}
-            <div className="mb-8">
-                <h2 className="text-lg font-semibold text-gray-900 mb-4 dark:text-white">
-                    Instructions
-                </h2>
-                <ol className="space-y-3">
+                {/* Horizontal Instructions */}
+                <div className="stagger-children grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                     {stretch.instructions.map((step, i) => (
-                        <li key={i} className="flex gap-3">
-                            <span className="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-semibold dark:bg-emerald-900/30 dark:text-emerald-400">
+                        <div key={i} className="text-center">
+                            <span
+                                className="inline-flex w-8 h-8 rounded-lg items-center justify-center text-sm font-semibold mb-2"
+                                style={{
+                                    background: "var(--glass-bg-active)",
+                                    color: "var(--accent)",
+                                    border: "1px solid var(--glass-border-accent)",
+                                }}
+                            >
                                 {i + 1}
                             </span>
-                            <span className="text-gray-700 pt-0.5 dark:text-gray-300">
+                            <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                                 {step}
-                            </span>
-                        </li>
-                    ))}
-                </ol>
-            </div>
-
-            {/* Muscles */}
-            <div className="mb-8">
-                <h2 className="text-lg font-semibold text-gray-900 mb-3 dark:text-white">
-                    Muscles Targeted
-                </h2>
-                <div className="flex flex-wrap gap-2">
-                    {stretch.musclesTargeted.map((muscle) => (
-                        <span
-                            key={muscle}
-                            className="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-600 capitalize dark:bg-gray-700 dark:text-gray-300"
-                        >
-                            {muscle}
-                        </span>
+                            </p>
+                        </div>
                     ))}
                 </div>
-            </div>
 
-            {/* Actions */}
-            <div className="flex gap-3">
-                <button
-                    onClick={() => addStretchToSession(stretch)}
-                    disabled={isInSession}
-                    className={`flex-1 rounded-xl py-3 text-sm font-semibold transition-colors cursor-pointer ${isInSession
-                            ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400 cursor-default"
-                            : "bg-emerald-600 text-white hover:bg-emerald-700"
-                        }`}
-                >
-                    {isInSession ? "✓ Added to Session" : "Add to Session"}
-                </button>
-                <Link
-                    href="/stretches"
-                    className="rounded-xl border border-gray-200 px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
-                >
-                    Back
-                </Link>
+                {/* Muscles Targeted */}
+                <div className="mb-8">
+                    <h3 className="text-sm font-semibold mb-3" style={{ color: "var(--text-primary)" }}>
+                        Muscles Targeted
+                    </h3>
+                    <div className="flex flex-wrap justify-center gap-2">
+                        {stretch.musclesTargeted.map((muscle) => (
+                            <span
+                                key={muscle}
+                                className="glass rounded-full px-3 py-1 text-xs capitalize"
+                                style={{ color: "var(--text-secondary)" }}
+                            >
+                                {muscle}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex justify-center gap-3">
+                    <button
+                        onClick={() => addStretchToSession(stretch)}
+                        disabled={isInSession}
+                        className={isInSession ? "btn-secondary" : "btn-primary"}
+                        style={
+                            isInSession
+                                ? {
+                                    background: "var(--glass-bg-active)",
+                                    color: "var(--accent)",
+                                    border: "1px solid var(--glass-border-accent)",
+                                    cursor: "default",
+                                    borderRadius: "var(--radius-full)",
+                                    padding: "0.625rem 1.5rem",
+                                    fontSize: "0.875rem",
+                                    fontWeight: 600,
+                                }
+                                : {}
+                        }
+                    >
+                        {isInSession ? "✓ Added to Session" : "Add to Session"}
+                    </button>
+                    <Link href="/stretches" className="btn-secondary">
+                        Back
+                    </Link>
+                </div>
             </div>
         </div>
     );

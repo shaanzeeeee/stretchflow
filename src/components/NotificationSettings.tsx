@@ -32,34 +32,22 @@ export default function NotificationSettings() {
         registerServiceWorker();
     }, []);
 
-    // Sync reminders with preferences
     useEffect(() => {
         if (preferences.notificationEnabled && permission === "granted") {
             scheduleStretchReminder(
                 preferences.intervalMinutes,
-                preferences.focusCategories.length > 0
-                    ? preferences.focusCategories
-                    : undefined,
+                preferences.focusCategories.length > 0 ? preferences.focusCategories : undefined,
                 preferences.quietHoursStart,
                 preferences.quietHoursEnd
             );
         } else {
             cancelReminders();
         }
-
         return () => cancelReminders();
-    }, [
-        preferences.notificationEnabled,
-        preferences.intervalMinutes,
-        preferences.focusCategories,
-        preferences.quietHoursStart,
-        preferences.quietHoursEnd,
-        permission,
-    ]);
+    }, [preferences.notificationEnabled, preferences.intervalMinutes, preferences.focusCategories, preferences.quietHoursStart, preferences.quietHoursEnd, permission]);
 
     const handleToggle = async () => {
         if (!preferences.notificationEnabled) {
-            // Turning on
             if (permission !== "granted") {
                 const result = await requestNotificationPermission();
                 setPermission(result);
@@ -67,18 +55,13 @@ export default function NotificationSettings() {
             }
             updatePreferences({ notificationEnabled: true });
         } else {
-            // Turning off
             updatePreferences({ notificationEnabled: false });
             cancelReminders();
         }
     };
 
     const handleTest = () => {
-        sendTestNotification(
-            preferences.focusCategories.length > 0
-                ? preferences.focusCategories
-                : undefined
-        );
+        sendTestNotification(preferences.focusCategories.length > 0 ? preferences.focusCategories : undefined);
         setTestSent(true);
         setTimeout(() => setTestSent(false), 2000);
     };
@@ -88,68 +71,51 @@ export default function NotificationSettings() {
     return (
         <div className="space-y-6">
             <div>
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
+                <h2 className="text-lg font-semibold mb-1" style={{ fontFamily: "var(--font-heading)", color: "var(--text-primary)" }}>
                     Stretch Reminders
                 </h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
+                <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
                     Get notified when it&apos;s time to stretch.
                 </p>
             </div>
 
             {!supported && (
-                <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-700 dark:bg-amber-900/20 dark:border-amber-800 dark:text-amber-300">
+                <div className="glass rounded-xl px-4 py-3 text-sm" style={{ color: "#fbbf24" }}>
                     Your browser doesn&apos;t support notifications.
                 </div>
             )}
 
-            {/* Enable Toggle */}
-            <div className="flex items-center justify-between rounded-xl border border-gray-200 px-4 py-3 dark:border-gray-700">
+            {/* Toggle */}
+            <div className="glass rounded-xl px-4 py-3 flex items-center justify-between">
                 <div>
-                    <div className="text-sm font-semibold text-gray-900 dark:text-white">
-                        Enable Reminders
-                    </div>
-                    <div className="text-xs text-gray-500 dark:text-gray-400">
-                        {preferences.notificationEnabled
-                            ? `Active — every ${preferences.intervalMinutes} min`
-                            : "Off"}
+                    <div className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>Enable Reminders</div>
+                    <div className="text-xs" style={{ color: "var(--text-muted)" }}>
+                        {preferences.notificationEnabled ? `Active — every ${preferences.intervalMinutes} min` : "Off"}
                     </div>
                 </div>
-                <button
-                    onClick={handleToggle}
-                    disabled={!supported}
-                    className={`relative w-12 h-7 rounded-full transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-default ${preferences.notificationEnabled
-                            ? "bg-emerald-500"
-                            : "bg-gray-300 dark:bg-gray-600"
-                        }`}
-                    role="switch"
-                    aria-checked={preferences.notificationEnabled}
-                >
-                    <span
-                        className={`absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white shadow transition-transform ${preferences.notificationEnabled ? "translate-x-5" : ""
-                            }`}
-                    />
+                <button onClick={handleToggle} disabled={!supported} role="switch" aria-checked={preferences.notificationEnabled}
+                    className="relative w-12 h-7 rounded-full transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-default"
+                    style={{ background: preferences.notificationEnabled ? "var(--accent)" : "var(--glass-bg)" }}>
+                    <span className={`absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white shadow transition-transform ${preferences.notificationEnabled ? "translate-x-5" : ""}`} />
                 </button>
             </div>
 
-            {/* Interval Picker */}
             {preferences.notificationEnabled && (
                 <>
+                    {/* Interval */}
                     <div>
-                        <label className="text-sm font-medium text-gray-700 mb-2 block dark:text-gray-300">
+                        <label className="text-sm font-medium mb-2 block" style={{ color: "var(--text-secondary)" }}>
                             Reminder Interval
                         </label>
                         <div className="flex flex-wrap gap-2">
                             {INTERVALS.map((item) => (
-                                <button
-                                    key={item.value}
-                                    onClick={() =>
-                                        updatePreferences({ intervalMinutes: item.value })
-                                    }
-                                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${preferences.intervalMinutes === item.value
-                                            ? "bg-emerald-600 text-white"
-                                            : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300"
-                                        }`}
-                                >
+                                <button key={item.value} onClick={() => updatePreferences({ intervalMinutes: item.value })}
+                                    className={`rounded-full px-4 py-2 text-sm font-medium transition-all cursor-pointer ${preferences.intervalMinutes === item.value ? "chip-active" : ""}`}
+                                    style={{
+                                        color: preferences.intervalMinutes === item.value ? "var(--accent)" : "var(--text-secondary)",
+                                        background: preferences.intervalMinutes === item.value ? "var(--glass-bg-active)" : "var(--glass-bg)",
+                                        border: preferences.intervalMinutes === item.value ? "1px solid var(--glass-border-accent)" : "1px solid var(--glass-border)",
+                                    }}>
                                     {item.label}
                                 </button>
                             ))}
@@ -158,54 +124,38 @@ export default function NotificationSettings() {
 
                     {/* Quiet Hours */}
                     <div>
-                        <label className="text-sm font-medium text-gray-700 mb-2 block dark:text-gray-300">
-                            Quiet Hours (no notifications)
+                        <label className="text-sm font-medium mb-2 block" style={{ color: "var(--text-secondary)" }}>
+                            Quiet Hours
                         </label>
                         <div className="flex items-center gap-3">
-                            <input
-                                type="time"
-                                value={preferences.quietHoursStart}
-                                onChange={(e) =>
-                                    updatePreferences({ quietHoursStart: e.target.value })
-                                }
-                                className="rounded-lg border border-gray-200 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-                            />
-                            <span className="text-sm text-gray-400">to</span>
-                            <input
-                                type="time"
-                                value={preferences.quietHoursEnd}
-                                onChange={(e) =>
-                                    updatePreferences({ quietHoursEnd: e.target.value })
-                                }
-                                className="rounded-lg border border-gray-200 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-                            />
+                            <input type="time" value={preferences.quietHoursStart}
+                                onChange={(e) => updatePreferences({ quietHoursStart: e.target.value })}
+                                className="glass rounded-lg px-3 py-2 text-sm outline-none"
+                                style={{ color: "var(--text-primary)", background: "var(--glass-bg)" }} />
+                            <span className="text-sm" style={{ color: "var(--text-muted)" }}>to</span>
+                            <input type="time" value={preferences.quietHoursEnd}
+                                onChange={(e) => updatePreferences({ quietHoursEnd: e.target.value })}
+                                className="glass rounded-lg px-3 py-2 text-sm outline-none"
+                                style={{ color: "var(--text-primary)", background: "var(--glass-bg)" }} />
                         </div>
                     </div>
 
-                    {/* Test Button */}
-                    <button
-                        onClick={handleTest}
-                        disabled={permission !== "granted"}
-                        className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer disabled:opacity-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
-                    >
-                        {testSent ? "✓ Notification Sent!" : "🔔 Send Test Notification"}
+                    {/* Test */}
+                    <button onClick={handleTest} disabled={permission !== "granted"} className="btn-secondary disabled:opacity-50">
+                        {testSent ? "✓ Sent!" : "🔔 Send Test"}
                     </button>
                 </>
             )}
 
-            {/* Status */}
-            <div
-                className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ${preferences.notificationEnabled && permission === "granted"
-                        ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
-                        : "bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400"
-                    }`}
-            >
-                <span
-                    className={`w-2 h-2 rounded-full ${preferences.notificationEnabled && permission === "granted"
-                            ? "bg-emerald-500"
-                            : "bg-gray-400"
-                        }`}
-                />
+            {/* Status badge */}
+            <div className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium"
+                style={{
+                    background: preferences.notificationEnabled && permission === "granted" ? "var(--glass-bg-active)" : "var(--glass-bg)",
+                    color: preferences.notificationEnabled && permission === "granted" ? "var(--accent)" : "var(--text-muted)",
+                    border: preferences.notificationEnabled && permission === "granted" ? "1px solid var(--glass-border-accent)" : "1px solid var(--glass-border)",
+                }}>
+                <span className="w-2 h-2 rounded-full"
+                    style={{ background: preferences.notificationEnabled && permission === "granted" ? "var(--accent)" : "var(--text-muted)" }} />
                 {preferences.notificationEnabled && permission === "granted"
                     ? `Reminders active — every ${preferences.intervalMinutes} min`
                     : "Reminders off"}

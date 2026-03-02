@@ -4,11 +4,17 @@ import GuidedTimer from "@/components/GuidedTimer";
 export default function SessionPage() {
     return (
         <div className="space-y-10">
+            {/* Background */}
+            <div className="bg-page bg-cosmic" />
+
             <div>
-                <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                <h1
+                    className="text-3xl font-bold"
+                    style={{ fontFamily: "var(--font-heading)", color: "var(--text-primary)" }}
+                >
                     Stretch Session
                 </h1>
-                <p className="text-gray-500 mt-1 dark:text-gray-400">
+                <p className="mt-1" style={{ color: "var(--text-secondary)", fontSize: "0.875rem" }}>
                     Build your session, then start the guided timer.
                 </p>
             </div>
