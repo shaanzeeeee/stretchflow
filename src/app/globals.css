@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/* ─── Organic Calm Design System ─────────────────────────────────────── */
+:root {
+  /* Sage greens */
+  --sage-50: #f0f5f0;
+  --sage-100: #dce8dc;
+  --sage-200: #b8d1b8;
+  --sage-500: #6b9b6b;
+  --sage-600: #4e8050;
+  --sage-700: #3b6a3d;
+
+  /* Terracotta accents */
+  --terra-100: #fce8df;
+  --terra-400: #d98a6c;
+  --terra-500: #c9714f;
+  --terra-600: #b55f3e;
+
+  /* Cream & Charcoal foundations */
+  --cream-50: #fefcf9;
+  --cream-100: #faf5ed;
+  --cream-200: #f3ece0;
+  --charcoal-800: #2c2c2c;
+  --charcoal-900: #1a1a1a;
+
+  /* Core tokens */
+  --background: var(--cream-50);
+  --foreground: var(--charcoal-900);
+  --card-bg: #ffffff;
+  --border: #e8e2d8;
+  --muted: #8a8275;
+  --accent: var(--sage-600);
+  --accent-hover: var(--sage-700);
+  --accent-light: var(--sage-100);
+  --accent-glow: rgba(78, 128, 80, 0.15);
+  --highlight: var(--terra-500);
+  --highlight-light: var(--terra-100);
+
+  /* Shadows with warmth */
+  --shadow-sm: 0 1px 3px rgba(42, 32, 16, 0.06);
+  --shadow-md: 0 4px 12px rgba(42, 32, 16, 0.08);
+  --shadow-lg: 0 8px 30px rgba(42, 32, 16, 0.1);
+
+  /* Typography */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Transition */
+  --ease-default: 200ms ease-out;
+}
+
+/* ─── Dark mode ──────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141e14;
+    --foreground: #e8e2d8;
+    --card-bg: #1c2a1c;
+    --border: #2d3d2d;
+    --muted: #8a9b8a;
+    --accent: #6fb870;
+    --accent-hover: #5ea85f;
+    --accent-light: rgba(111, 184, 112, 0.12);
+    --accent-glow: rgba(111, 184, 112, 0.2);
+    --highlight: #d98a6c;
+    --highlight-light: rgba(217, 138, 108, 0.15);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ─── Tailwind theme hooks ───────────────────────────────────────────── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-body);
+}
+
+/* ─── Base styles ────────────────────────────────────────────────────── */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  transition: background-color var(--ease-default), color var(--ease-default);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Smooth scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: var(--radius-full);
+}
