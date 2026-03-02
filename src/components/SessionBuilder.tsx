@@ -144,7 +144,7 @@ export default function SessionBuilder() {
                             Total: {formatDuration(totalDuration)}
                         </div>
                     </div>
-                    <Link href="/session" className="btn-primary">
+                    <Link href="/session" className="btn-primary text-white">
                         Start Session →
                     </Link>
                 </div>

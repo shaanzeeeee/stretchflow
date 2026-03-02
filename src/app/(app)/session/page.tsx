@@ -4,9 +4,6 @@ import GuidedTimer from "@/components/GuidedTimer";
 export default function SessionPage() {
     return (
         <div className="space-y-10">
-            {/* Background */}
-            <div className="bg-page bg-cosmic" />
-
             <div>
                 <h1
                     className="text-3xl font-bold"

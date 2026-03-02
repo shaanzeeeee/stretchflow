@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { MeshBackground } from "@/components/MeshBackground";
 
 const NAV_ITEMS = [
     { href: "/dashboard", label: "Dashboard", icon: "⊞" },
@@ -19,6 +20,7 @@ export default function AppLayout({
 
     return (
         <>
+            <MeshBackground />
             {/* Desktop Top Navbar */}
             <nav className="sticky top-0 z-50 hidden md:block px-6 py-3">
                 <div
@@ -40,8 +42,8 @@ export default function AppLayout({
                                     key={item.href}
                                     href={item.href}
                                     className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all ${isActive
-                                            ? "glass-accent"
-                                            : "hover:bg-white/5"
+                                        ? "glass-accent"
+                                        : "hover:bg-white/5"
                                         }`}
                                     style={{
                                         color: isActive ? "var(--accent)" : "var(--text-secondary)",

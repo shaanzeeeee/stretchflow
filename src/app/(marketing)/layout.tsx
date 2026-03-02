@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { MeshBackground } from "@/components/MeshBackground";
 
 export default function MarketingLayout({
   children,
@@ -9,6 +10,7 @@ export default function MarketingLayout({
 }) {
   return (
     <>
+      <MeshBackground />
       {/* Transparent glassmorphism navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4">
         <div className="mx-auto max-w-6xl flex items-center justify-between">

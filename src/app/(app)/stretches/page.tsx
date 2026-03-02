@@ -4,9 +4,6 @@ import StretchGrid from "@/components/StretchGrid";
 export default function StretchesPage() {
     return (
         <div>
-            {/* Background */}
-            <div className="bg-page bg-nature" />
-
             <div className="mb-6">
                 <h1
                     className="text-3xl font-bold"

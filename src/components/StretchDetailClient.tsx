@@ -20,9 +20,6 @@ export default function StretchDetailClient({ stretch }: { stretch: Stretch }) {
 
     return (
         <div ref={ref}>
-            {/* Background */}
-            <div className="bg-page bg-forest" />
-
             {/* Breadcrumb */}
             <nav className="fade-in flex items-center gap-2 text-sm mb-6" style={{ color: "var(--text-muted)" }}>
                 <Link href="/stretches" className="hover:text-white transition-colors">

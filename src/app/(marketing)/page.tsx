@@ -26,9 +26,6 @@ export default function LandingPage() {
 
     return (
         <div ref={ref}>
-            {/* Background */}
-            <div className="bg-page bg-forest" />
-
             {/* Hero */}
             <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6">
                 <h1
@@ -45,7 +42,11 @@ export default function LandingPage() {
                     <br />
                     Breathe, move, and find your balance.
                 </p>
-                <Link href="/dashboard" className="fade-up btn-primary mt-8 px-8 py-3 text-base">
+                <Link
+                    href="/dashboard"
+                    className="fade-up btn-primary mt-8 px-10 py-5 text-lg font-semibold rounded-full transition-transform hover:scale-[1.02]"
+                    style={{ background: "rgba(63, 63, 63, 1)", color: "#ffffff", boxShadow: "0 4px 20px rgba(0, 0, 0, 0.15)" }}
+                >
                     Start Stretching — Free
                 </Link>
 

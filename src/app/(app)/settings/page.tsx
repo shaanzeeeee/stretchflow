@@ -5,9 +5,6 @@ export const metadata = { title: "Settings" };
 export default function SettingsPage() {
     return (
         <div className="max-w-2xl">
-            {/* Background */}
-            <div className="bg-page bg-cosmic" />
-
             <div className="mb-8">
                 <h1
                     className="text-3xl font-bold"
